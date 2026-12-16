@@ -4,64 +4,61 @@
 <meta charset="utf-8">
 <title>Claude Mythos 5.2 scan of the Solana Program Examples finance programs</title>
 <style>
+  /* Colours, corners and borders follow the Quicknode brand kit's COLORS.txt and USAGE.txt:
+     one green accent per layout, 1px borders instead of shadows, sharp corners only. */
   :root {
-    --background: #fafaf8;
-    --ink: #1c1d1b;
-    --muted: #5f625e;
-    --hairline: #e4e6e1;
-    --panel: #2c3b28;
-    --panel-text: #f4f6f2;
-    --panel-muted: #a9b5a5;
-    --panel-divider: #43513e;
-    --accent: #7cf485;
+    --green: #6cff75;
+    --near-black: #131313;
+    --white: #ffffff;
+    --gray: #d9d9d9;
+    --muted: rgba(19, 19, 19, 0.62);
+    --inverted-muted: rgba(255, 255, 255, 0.62);
+    --inverted-divider: rgba(255, 255, 255, 0.16);
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  html, body { width: 1080px; height: 1920px; background: var(--background); }
-  body { font-family: "Inter", sans-serif; color: var(--ink); overflow: hidden; position: relative; }
+  html, body { width: 1080px; height: 1920px; background: var(--white); }
+  body { font-family: "Inter", sans-serif; color: var(--near-black); overflow: hidden; position: relative; }
   .page { position: relative; height: 100%; padding: 0 84px; display: flex; flex-direction: column; }
 
-  nav { display: flex; align-items: center; justify-content: space-between; height: 150px; }
-  .brand { display: flex; align-items: center; gap: 12px; }
-  .brand img { height: 42px; }
-  .brand span { font-family: "Inter Display", "Inter", sans-serif; font-size: 44px; font-weight: 500; letter-spacing: -0.045em; }
-  .nav-button { background: var(--panel); color: var(--panel-text); font-size: 24px; padding: 16px 26px; border-radius: 10px; }
-  .dots {
-    position: absolute; left: 0; right: 0; top: 150px; height: 70px;
-    background-image: radial-gradient(circle, #d6d9d3 1.3px, transparent 1.6px);
-    background-size: 12px 12px;
-    -webkit-mask-image: linear-gradient(to bottom, black, transparent);
+  nav { display: flex; align-items: center; justify-content: space-between; height: 160px; }
+  nav img { height: 44px; }
+  .nav-button { background: var(--near-black); color: var(--white); font-size: 24px; padding: 16px 26px; }
+  .hatch {
+    position: absolute; left: 0; right: 0; top: 160px; height: 64px;
+    border-top: 1px solid var(--gray); border-bottom: 1px solid var(--gray);
+    background-image: repeating-linear-gradient(135deg, var(--gray) 0 1px, transparent 1px 12px);
   }
 
-  .tabs { margin-top: 150px; align-self: flex-start; display: flex; background: #eeefec; border: 1px solid var(--hairline); border-radius: 12px; padding: 5px; font-size: 24px; }
-  .tabs div { padding: 12px 22px; border-radius: 8px; color: var(--muted); }
-  .tabs .selected { background: #fff; color: var(--ink); box-shadow: 0 1px 2px rgba(0,0,0,0.06); }
+  .tabs { margin-top: 150px; align-self: flex-start; display: flex; border: 1px solid var(--gray); padding: 5px; font-size: 24px; }
+  .tabs div { padding: 12px 22px; color: var(--muted); }
+  .tabs .selected { background: var(--white); color: var(--near-black); border: 1px solid var(--gray); }
 
   h1 {
     margin-top: 56px;
     font-family: "Inter Display", "Inter", sans-serif; font-weight: 500;
     font-size: 196px; line-height: 0.98; letter-spacing: -0.06em;
   }
-  h1 .underline { text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 8px; text-underline-offset: 20px; text-decoration-skip-ink: none; }
+  h1 .underline { text-decoration: underline; text-decoration-color: var(--green); text-decoration-thickness: 8px; text-underline-offset: 20px; text-decoration-skip-ink: none; }
   .body { margin-top: 64px; font-size: 38px; line-height: 1.45; color: var(--muted); letter-spacing: -0.01em; }
 
-  .panel { margin-top: 72px; background: var(--panel); border-radius: 14px; color: var(--panel-text); padding: 30px 60px 44px; }
-  .stat { display: grid; grid-template-columns: 210px 1fr; align-items: center; padding: 38px 0; border-bottom: 1px solid var(--panel-divider); }
+  .panel { margin-top: 72px; background: var(--near-black); color: var(--white); padding: 30px 60px 44px; }
+  .stat { display: grid; grid-template-columns: 210px 1fr; align-items: center; padding: 38px 0; border-bottom: 1px solid var(--inverted-divider); }
   .number { font-family: "Inter Display", "Inter", sans-serif; font-size: 96px; font-weight: 400; letter-spacing: -0.04em; line-height: 1; }
-  .what { font-size: 34px; color: var(--panel-muted); }
-  .programs { margin-top: 36px; display: flex; justify-content: space-between; align-items: center; font-size: 24px; color: var(--panel-muted); }
-  .programs .plus { color: var(--accent); margin: 0 12px; }
+  .what { font-size: 34px; color: var(--inverted-muted); }
+  .programs { margin-top: 36px; font-size: 24px; color: var(--inverted-muted); }
+  .programs .plus { color: var(--white); margin: 0 12px; }
 
   .footer { margin-top: auto; padding-bottom: 84px; display: flex; justify-content: space-between; align-items: center; }
   .label { font-family: "JetBrains Mono", monospace; font-size: 22px; letter-spacing: 0.04em; color: var(--muted); }
-  .link { font-size: 26px; padding: 18px 26px; border: 1px solid #d4d7d1; border-radius: 10px; background: #fff; }
+  .link { font-size: 26px; padding: 18px 26px; border: 1px solid var(--gray); background: var(--white); }
   .link::after { content: "  ›"; }
 </style>
 </head>
 <body>
-  <div class="dots"></div>
+  <div class="hatch"></div>
   <div class="page">
     <nav>
-      <div class="brand"><img src="quicknode-logo-dark.png" alt=""><span>Quicknode</span></div>
+      <img src="quicknode-logo-black.svg" alt="Quicknode">
       <div class="nav-button">Solana Program Examples</div>
     </nav>
 
