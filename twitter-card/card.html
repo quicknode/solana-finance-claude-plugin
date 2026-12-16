@@ -16,41 +16,38 @@
     --inverted-divider: rgba(255, 255, 255, 0.16);
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  html, body { width: 1080px; height: 1920px; background: var(--white); }
+  html, body { width: 1080px; height: 1350px; background: var(--white); }
   body { font-family: "Inter", sans-serif; color: var(--near-black); overflow: hidden; position: relative; }
   .page { position: relative; height: 100%; padding: 0 84px; display: flex; flex-direction: column; }
 
-  nav { display: flex; align-items: center; justify-content: space-between; height: 160px; }
-  nav img { height: 44px; }
-  .nav-button { background: var(--near-black); color: var(--white); font-size: 24px; padding: 16px 26px; }
+  nav { display: flex; align-items: center; justify-content: space-between; height: 128px; }
+  nav img { height: 38px; }
+  .nav-button { background: var(--near-black); color: var(--white); font-size: 22px; padding: 14px 22px; }
   .hatch {
-    position: absolute; left: 0; right: 0; top: 160px; height: 64px;
+    position: absolute; left: 0; right: 0; top: 128px; height: 44px;
     border-top: 1px solid var(--gray); border-bottom: 1px solid var(--gray);
     background-image: repeating-linear-gradient(135deg, var(--gray) 0 1px, transparent 1px 12px);
   }
 
-  .tabs { margin-top: 120px; align-self: flex-start; display: flex; border: 1px solid var(--gray); padding: 5px; font-size: 24px; }
-  .tabs div { padding: 12px 22px; color: var(--muted); }
-  .tabs .selected { background: var(--white); color: var(--near-black); border: 1px solid var(--gray); }
 
   h1 {
-    margin-top: 56px;
+    margin-top: 88px;
     font-family: "Inter Display", "Inter", sans-serif; font-weight: 500;
-    font-size: 196px; line-height: 0.98; letter-spacing: -0.06em;
+    font-size: 150px; line-height: 0.98; letter-spacing: -0.06em;
   }
-  h1 .underline { text-decoration: underline; text-decoration-color: var(--green); text-decoration-thickness: 8px; text-underline-offset: 20px; text-decoration-skip-ink: none; }
-  .body { margin-top: 64px; font-size: 38px; line-height: 1.45; color: var(--muted); letter-spacing: -0.01em; }
+  h1 .underline { text-decoration: underline; text-decoration-color: var(--green); text-decoration-thickness: 6px; text-underline-offset: 16px; text-decoration-skip-ink: none; }
+  .body { margin-top: 44px; font-size: 32px; line-height: 1.45; color: var(--muted); letter-spacing: -0.01em; }
 
-  .panel { margin-top: 64px; background: var(--near-black); color: var(--white); padding: 30px 60px 44px; }
-  .stat { display: grid; grid-template-columns: 210px 1fr; align-items: center; padding: 30px 0; border-bottom: 1px solid var(--inverted-divider); }
-  .number { font-family: "Inter Display", "Inter", sans-serif; font-size: 96px; font-weight: 400; letter-spacing: -0.04em; line-height: 1; }
-  .what { font-size: 34px; color: var(--inverted-muted); }
-  .programs { margin-top: 36px; font-size: 24px; color: var(--inverted-muted); }
+  .panel { margin-top: 44px; background: var(--near-black); color: var(--white); padding: 8px 52px 30px; }
+  .stat { display: grid; grid-template-columns: 150px 1fr; align-items: center; padding: 20px 0; border-bottom: 1px solid var(--inverted-divider); }
+  .number { font-family: "Inter Display", "Inter", sans-serif; font-size: 68px; font-weight: 400; letter-spacing: -0.04em; line-height: 1; }
+  .what { font-size: 28px; color: var(--inverted-muted); }
+  .programs { margin-top: 24px; font-size: 22px; color: var(--inverted-muted); }
   .programs .plus { color: var(--white); margin: 0 12px; }
 
-  .footer { margin-top: auto; padding-bottom: 84px; display: flex; justify-content: space-between; align-items: center; }
-  .label { font-family: "JetBrains Mono", monospace; font-size: 22px; letter-spacing: 0.04em; color: var(--muted); }
-  .link { font-size: 26px; padding: 18px 26px; border: 1px solid var(--gray); background: var(--white); }
+  .footer { margin-top: auto; padding-bottom: 56px; display: flex; justify-content: space-between; align-items: center; }
+  .label { font-family: "JetBrains Mono", monospace; font-size: 20px; letter-spacing: 0.04em; color: var(--muted); }
+  .link { font-size: 22px; padding: 14px 22px; border: 1px solid var(--gray); background: var(--white); }
   .link::after { content: "  ›"; }
 </style>
 </head>
@@ -62,7 +59,6 @@
       <div class="nav-button">Quicknode Solana Finance Examples</div>
     </nav>
 
-    <div class="tabs"><div class="selected">Security scan</div><div>Finance programs</div></div>
 
     <h1>Claude<br><span class="underline">Mythos</span> 5.2</h1>
 
