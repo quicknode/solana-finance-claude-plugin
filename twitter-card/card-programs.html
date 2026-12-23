@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Quicknode Solana Program Examples: 57 programs in 3 frameworks</title>
+<style>
+  /* Colours, corners and borders follow the Quicknode brand kit's COLORS.txt and USAGE.txt:
+     one green accent per layout, 1px borders instead of shadows, sharp corners only. */
+  :root {
+    --green: #6cff75;
+    --near-black: #131313;
+    --white: #ffffff;
+    --gray: #d9d9d9;
+    --muted: rgba(19, 19, 19, 0.62);
+    --inverted-muted: rgba(255, 255, 255, 0.62);
+    --inverted-divider: rgba(255, 255, 255, 0.16);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1080px; height: 1350px; background: var(--white); }
+  body { font-family: "Inter", sans-serif; color: var(--near-black); overflow: hidden; position: relative; }
+  .page { position: relative; height: 100%; padding: 0 84px; display: flex; flex-direction: column; }
+
+  nav { display: flex; align-items: center; justify-content: space-between; height: 128px; }
+  nav img { height: 38px; }
+  .nav-button { background: var(--near-black); color: var(--white); font-size: 22px; padding: 14px 22px; }
+  .hatch {
+    position: absolute; left: 0; right: 0; top: 128px; height: 44px;
+    border-top: 1px solid var(--gray); border-bottom: 1px solid var(--gray);
+    background-image: repeating-linear-gradient(135deg, var(--gray) 0 1px, transparent 1px 12px);
+  }
+
+
+  h1 {
+    margin-top: 88px;
+    font-family: "Inter Display", "Inter", sans-serif; font-weight: 500;
+    font-size: 150px; line-height: 0.98; letter-spacing: -0.06em;
+  }
+  h1 .underline { text-decoration: underline; text-decoration-color: var(--green); text-decoration-thickness: 6px; text-underline-offset: 16px; text-decoration-skip-ink: none; }
+  .body { margin-top: 44px; font-size: 32px; line-height: 1.45; color: var(--muted); letter-spacing: -0.01em; }
+
+  .panel { margin-top: 44px; background: var(--near-black); color: var(--white); padding: 18px 52px; }
+  .stat { display: grid; grid-template-columns: 150px 1fr; align-items: center; padding: 20px 0; border-bottom: 1px solid var(--inverted-divider); }
+  .number { font-family: "Inter Display", "Inter", sans-serif; font-size: 68px; font-weight: 400; letter-spacing: -0.04em; line-height: 1; }
+  .what { font-size: 28px; color: var(--inverted-muted); }
+  .programs { margin-top: 24px; font-size: 22px; color: var(--inverted-muted); }
+  .programs .plus { color: var(--white); margin: 0 12px; }
+
+  .footer { margin-top: auto; padding-bottom: 56px; display: flex; justify-content: space-between; align-items: center; }
+  .label { font-family: "JetBrains Mono", monospace; font-size: 20px; letter-spacing: 0.04em; color: var(--muted); }
+  .link { font-size: 22px; padding: 14px 22px; border: 1px solid var(--gray); background: var(--white); }
+  .link::after { content: "  ›"; }
+  .stat:last-child { border-bottom: none; }
+  .what small { display: block; font-size: 22px; margin-top: 6px; color: var(--inverted-muted); opacity: 0.8; }
+</style>
+</head>
+<body>
+  <div class="hatch"></div>
+  <div class="page">
+    <nav>
+      <img src="quicknode-logo-black.svg" alt="Quicknode">
+      <div class="nav-button">Quicknode Solana Program Examples</div>
+    </nav>
+
+    <h1>57 programs.<br><span class="underline">3 frameworks.</span></h1>
+
+    <p class="body">The largest collection of Solana programs<br>on the internet, every one reviewed by<br>Claude Mythos 5.2.</p>
+
+    <div class="panel">
+      <div class="stat"><div class="number">57</div><div class="what">Programs<small>Basics, tokens, NFTs, compression and finance</small></div></div>
+      <div class="stat"><div class="number">3</div><div class="what">Frameworks<small>Anchor v1, Anchor v2 and Quasar</small></div></div>
+      <div class="stat"><div class="number">168</div><div class="what">Versions<small>Each one built and tested in CI</small></div></div>
+    </div>
+
+    <div class="footer">
+      <div class="label">AVAILABLE NOW</div>
+      <div class="link">github.com/quicknode/solana-program-examples</div>
+    </div>
+  </div>
+</body>
+</html>
